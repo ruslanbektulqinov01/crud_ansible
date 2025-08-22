@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+.ansible_venv/
+
+# OS / IDE
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Build / archives
+*.tar.gz
+*.zip
+
+# Alembic cache
+alembic_version.lock
+
+# Local secrets and temp files
+.env
+.ans_pgurls

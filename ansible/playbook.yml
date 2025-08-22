@@ -1,0 +1,20 @@
+---
+- name: Apply Alembic migrations to remote PostgreSQL
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    project_root: "{{ playbook_dir }}/.."
+
+  tasks:
+    - name: Read DATABASE_URL_REMOTE from .env
+      ansible.builtin.shell: grep "^DATABASE_URL_REMOTE=" "{{ project_root }}/.env" | cut -d'=' -f2- | tr -d '"'
+      register: remote_db_url_result
+      changed_when: false
+
+    - name: Run Alembic migration to remote database
+      ansible.builtin.command: "{{ project_root }}/venv/bin/python -m alembic upgrade head"
+      args:
+        chdir: "{{ project_root }}"
+      environment:
+        DATABASE_URL: "{{ remote_db_url_result.stdout | trim }}"
